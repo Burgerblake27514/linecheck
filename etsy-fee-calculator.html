@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee &amp; Pricing Calculator 2027 (US) — Free | Line Check</title>
+<meta name="description" content="Free Etsy fee calculator for US sellers. See every Etsy fee on a sale, your real profit and margin, and the price to charge to hit the margin you want. Includes Offsite Ads and ad spend.">
+<link rel="canonical" href="https://linecheckco.com/etsy-fee-calculator.html">
+<meta property="og:title" content="Free Etsy Fee & Pricing Calculator (US)">
+<meta property="og:description" content="Every Etsy fee, your real profit, and what to charge for the margin you want.">
+<meta property="og:url" content="https://linecheckco.com/etsy-fee-calculator.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%2312211F' stroke-width='4.5'%3E%3Cpath d='M8 15H56' stroke-linecap='square'/%3E%3Cpath d='M16.25 15V37'/%3E%3Cpath d='M28.75 15V53' stroke='%23E0A03A'/%3E%3Cpath d='M41.25 15V45'/%3E%3Cpath d='M53.75 15V29'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How much does Etsy take per sale?",
+     "acceptedAnswer": {"@type": "Answer", "text": "For US sellers, Etsy charges a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping, and payment processing of 3% + $0.25 on the order total. On a typical order that is about 10–11%. If the sale came from an Offsite Ad, add 15% (or 12% for shops over $10,000 a year), capped at $100 per order."}},
+    {"@type": "Question", "name": "Does Etsy charge fees on shipping?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 6.5% transaction fee and the 3% payment processing fee both apply to the shipping you charge the buyer, not just the item price. Free shipping folded into your price is charged the same way."}},
+    {"@type": "Question", "name": "How do I price an Etsy item for a 30% profit margin?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Add up everything one sale costs you (materials, labor, packaging, the shipping label and any ad spend per sale), add Etsy's $0.45 in fixed fees, then divide by 0.605. That gives the order total that leaves 30% after Etsy's 9.5% in percentage fees. This calculator does it for any margin."}},
+    {"@type": "Question", "name": "What are Etsy Offsite Ads fees?",
+     "acceptedAnswer": {"@type": "Answer", "text": "If a buyer clicks an Etsy ad on another site and buys within 30 days, Etsy charges 15% of the order total, or 12% if your shop made over $10,000 in the past 12 months. The fee is capped at $100 per order. Shops under $10,000 can opt out."}},
+    {"@type": "Question", "name": "Is the $0.20 listing fee charged again when an item sells?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes, if auto-renew is on. The listing renews for another $0.20 each time it sells, so most sellers count $0.20 as a cost of every sale."}}
+  ]
+}
+</script>
+<style>
+  :root{--char:#12211F;--steel:#5C6B67;--mist:#9BA8A4;--paper:#FAF8F4;--rail:#E3DFD6;--amber:#E0A03A;--amberlt:#F8EAD4;--grow:#2E6B4F;--brick:#A8412C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--char);line-height:1.6;font-size:17px}
+  h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rail)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+  .logo svg{width:30px;height:30px}
+  .nav a.back{font-size:15px;color:var(--steel);text-decoration:none}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+  .hero{padding:52px 0 28px}
+  .hero h1{font-size:clamp(32px,5.5vw,52px);margin:12px 0 14px;max-width:20ch}
+  .hero p{color:var(--steel);font-size:19px;max-width:60ch}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:10px 0 56px}
+  @media (max-width:820px){.calc{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--rail);border-radius:10px;padding:24px}
+  .panel h2{font-size:21px;margin-bottom:16px}
+  label{display:block;font-size:15px;font-weight:500;margin:14px 0 6px}
+  label small{display:block;font-weight:400;color:var(--steel);font-size:13px}
+  .field{position:relative}
+  .field span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--steel);font-family:"IBM Plex Mono",monospace}
+  .field span.r{left:auto;right:12px}
+  input,select{width:100%;padding:11px 12px 11px 28px;font:500 17px "IBM Plex Mono",monospace;background:var(--amberlt);border:1px solid var(--rail);border-radius:6px;color:var(--char)}
+  select{padding-left:12px;font-family:"IBM Plex Sans",sans-serif;font-size:16px}
+  input.pct{padding-left:12px;padding-right:30px}
+  input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .result{background:var(--char);color:var(--paper);border-color:var(--char)}
+  .result h2{color:var(--paper)}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .big div{background:#1c2f2c;border-radius:8px;padding:14px}
+  .big b{display:block;font:500 clamp(24px,4vw,32px) "IBM Plex Mono",monospace}
+  .big small{color:var(--mist);font-size:13px}
+  .pos{color:#7fc4a0}.neg{color:#e58a74}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:7px 0;border-bottom:1px solid #2a3a37}
+  td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace}
+  tr.tot td{font-weight:600;border-bottom:none;padding-top:10px}
+  .price{margin-top:20px;padding:16px;border-radius:8px;background:var(--amber);color:var(--char)}
+  .price b{font:500 28px "IBM Plex Mono",monospace;display:block}
+  .price small{font-size:14px}
+  .note{font-size:13px;color:var(--mist);margin-top:12px}
+  section{padding:56px 0;border-top:1px solid var(--rail)}
+  section h2{font-size:clamp(26px,4vw,34px);margin:8px 0 16px}
+  .faq details{background:#fff;border:1px solid var(--rail);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{color:var(--steel);margin-top:10px}
+  .cta{background:#fff;border:1px solid var(--rail);border-radius:10px;padding:26px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  .cta p{color:var(--steel);max-width:56ch}
+  .btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--char)}
+  .btn-dark{background:var(--char);color:var(--paper)}
+  .btn-line{background:transparent}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  footer{background:var(--char);color:var(--mist);font-size:14px;padding:28px 0 40px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+  footer a{color:var(--mist);text-decoration:none;margin-right:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Line Check home">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#12211F" stroke-width="4.5" aria-hidden="true"><path d="M8 15 H56" stroke-linecap="square"/><path d="M16.25 15 V37"/><path d="M28.75 15 V53" stroke="#E0A03A"/><path d="M41.25 15 V45"/><path d="M53.75 15 V29"/></svg>
+      Line Check
+    </a>
+    <a class="back" href="/">← Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Free tool · US sellers</span>
+    <h1>Etsy Fee &amp; Pricing Calculator</h1>
+    <p>See every fee Etsy takes on a sale, what you actually keep, and the price to charge to hit the margin you want. Type in the light amber boxes. Nothing is saved or sent anywhere.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <h2>Your sale</h2>
+      <div class="row2">
+        <div><label for="price">Item price</label><div class="field"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="25"></div></div>
+        <div><label for="ship">Shipping you charge<small>$0 if free shipping</small></label><div class="field"><span>$</span><input id="ship" type="number" inputmode="decimal" min="0" step="0.01" value="5"></div></div>
+      </div>
+      <label for="cost">Cost to make one<small>Materials, labor, packaging</small></label>
+      <div class="field"><span>$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" value="8"></div>
+      <div class="row2">
+        <div><label for="label">Shipping label you pay</label><div class="field"><span>$</span><input id="label" type="number" inputmode="decimal" min="0" step="0.01" value="5"></div></div>
+        <div><label for="ads">Etsy Ads spend per sale<small>Ad spend ÷ ad orders</small></label><div class="field"><span>$</span><input id="ads" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+      </div>
+      <label for="offsite">Did this sale come from an Offsite Ad?</label>
+      <select id="offsite">
+        <option value="0">No</option>
+        <option value="0.15">Yes, 15% (shop under $10k/yr)</option>
+        <option value="0.12">Yes, 12% (shop over $10k/yr)</option>
+      </select>
+      <label for="margin">Profit margin you want</label>
+      <div class="field"><input id="margin" class="pct" type="number" inputmode="decimal" min="0" max="85" step="1" value="30"><span class="r">%</span></div>
+    </div>
+
+    <div class="panel result" aria-live="polite">
+      <h2>What you keep</h2>
+      <div class="big">
+        <div><small>Profit per sale</small><b id="profit">–</b></div>
+        <div><small>Profit margin</small><b id="pm">–</b></div>
+      </div>
+      <table>
+        <tr><td>Order total (price + shipping)</td><td id="t_total">–</td></tr>
+        <tr><td>Listing fee</td><td>−$0.20</td></tr>
+        <tr><td>Transaction fee (6.5%)</td><td id="t_tx">–</td></tr>
+        <tr><td>Payment processing (3% + $0.25)</td><td id="t_proc">–</td></tr>
+        <tr id="r_off"><td>Offsite Ads fee</td><td id="t_off">–</td></tr>
+        <tr class="tot"><td>Total Etsy fees (<span id="t_rate">–</span> of order)</td><td id="t_fees">–</td></tr>
+        <tr><td>Your costs (make + label + ads)</td><td id="t_costs">–</td></tr>
+      </table>
+      <div class="price">
+        <small>To keep <span id="m_lbl">30%</span> with your current shipping charge, price the item at</small>
+        <b id="suggest">–</b>
+        <small id="verdict"></small>
+      </div>
+      <p class="note">US Etsy Payments rates, checked December 2026: $0.20 listing, 6.5% transaction on item + shipping, 3% + $0.25 processing. Processing is also charged on sales tax Etsy collects, which isn't included here. Offsite Ads fee is capped at $100 per order.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="cta">
+      <div>
+        <span class="kicker">Track every sale, not just one</span>
+        <h2 style="margin:8px 0 8px">Etsy Profit &amp; Ad Break-Even Calculator</h2>
+        <p>The full spreadsheet version: profit on every listing after fees, shipping and ads, plus the most you can spend on Etsy Ads before a listing loses money. Google Sheets and Excel.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-dark" href="https://www.etsy.com/listing/4628428392" target="_blank" rel="noopener">See the spreadsheet</a>
+        <a class="btn btn-line" href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">All templates</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <span class="kicker">Questions</span>
+    <h2>Etsy fees, answered</h2>
+    <details open><summary>How much does Etsy take per sale?</summary><p>For US sellers: a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping, and payment processing of 3% + $0.25 on the order total. On a typical order that's about 10–11%. If the sale came from an Offsite Ad, add 15% (12% for shops over $10,000 a year), capped at $100 per order.</p></details>
+    <details><summary>Does Etsy charge fees on shipping?</summary><p>Yes. The 6.5% transaction fee and the 3% processing fee both apply to the shipping you charge the buyer. If you offer free shipping and build it into your price, it's charged the same way.</p></details>
+    <details><summary>How do I price an item for a 30% profit margin?</summary><p>Add up everything one sale costs you (materials, labor, packaging, the shipping label and any ad spend per sale), add Etsy's $0.45 in fixed fees, then divide by 0.605. That's the order total that leaves 30% after Etsy's 9.5% in percentage fees. The calculator above does it for any margin.</p></details>
+    <details><summary>What are Etsy Offsite Ads fees?</summary><p>If a buyer clicks an Etsy ad on another site and buys within 30 days, Etsy charges 15% of the order total, or 12% if your shop made over $10,000 in the past 12 months, capped at $100 per order. Shops under $10,000 can opt out.</p></details>
+    <details><summary>Is the $0.20 listing fee charged again when an item sells?</summary><p>Yes, if auto-renew is on. The listing renews for another $0.20 each time it sells, so it's a cost of every sale.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Line Check · linecheckco.com</div>
+    <div><a href="/">Home</a><a href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">Etsy shop</a><a href="terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const n=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+  const money=v=>(v<0?'−$':'$')+Math.abs(v).toFixed(2);
+  function calc(){
+    const price=n('price'),ship=n('ship'),cost=n('cost'),label=n('label'),ads=n('ads');
+    const off=parseFloat($('offsite').value)||0;
+    const m=Math.min(n('margin'),85)/100;
+    const total=price+ship;
+    const tx=total*0.065, proc=total>0?total*0.03+0.25:0, offFee=Math.min(total*off,100);
+    const fees=(total>0?0.20:0)+tx+proc+offFee;
+    const costs=cost+label+ads;
+    const profit=total-fees-costs;
+    $('t_total').textContent=money(total);
+    $('t_tx').textContent=money(-tx);
+    $('t_proc').textContent=money(-proc);
+    $('t_off').textContent=money(-offFee);
+    $('r_off').style.display=off?'':'none';
+    $('t_fees').textContent=money(-fees);
+    $('t_rate').textContent=total>0?(fees/total*100).toFixed(1)+'%':'–';
+    $('t_costs').textContent=money(-costs);
+    const p=$('profit');p.textContent=total>0?money(profit):'–';p.className=profit>=0?'pos':'neg';
+    const pm=$('pm');pm.textContent=total>0?(profit/total*100).toFixed(1)+'%':'–';pm.className=profit>=0?'pos':'neg';
+    $('m_lbl').textContent=Math.round(m*100)+'%';
+    const denom=1-0.095-off-m;
+    let suggestTotal=denom>0?(costs+0.45)/denom:NaN;
+    if(off&&isFinite(suggestTotal)&&suggestTotal*off>100){suggestTotal=(costs+0.45+100)/(1-0.095-m)}
+    const sp=suggestTotal-ship;
+    const v=$('verdict');
+    if(!isFinite(sp)){ $('suggest').textContent='–'; v.textContent='That margin isn\'t reachable with these fees.'; return; }
+    $('suggest').textContent=money(Math.max(sp,0));
+    if(total===0){v.textContent='';return;}
+    const gap=price-sp;
+    v.textContent=Math.abs(gap)<0.01?'Your price is right on target.':gap>0?'You\'re above target by '+money(gap)+'.':'You\'re underpriced by '+money(-gap)+' for that margin.';
+  }
+  document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>
