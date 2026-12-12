@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="p:domain_verify" content="f14887f4a10b06f5dad0109c2217638a"/>
-<title>Line Check — We check your lines</title>
-<meta name="description" content="Line Check cleans up and organizes your business data — spreadsheets, exports, invoices, sales reports — and shows you what's up, what's down, and what's missing. Ready-made templates or done-for-you.">
+<title>Line Check — Spreadsheet cleanup, reports and templates</title>
+<meta name="description" content="Messy spreadsheets, exports and sales data cleaned up, organized and checked line by line. Done-for-you cleanups and monthly reports from $15, plus Google Sheets and Excel templates for sellers and the self-employed.">
+<link rel="canonical" href="https://linecheckco.com/">
+<meta property="og:title" content="Line Check — We check your lines">
+<meta property="og:description" content="Spreadsheet cleanup, dashboards and monthly reports, checked line by line. Plus templates for sellers and the self-employed.">
+<meta property="og:url" content="https://linecheckco.com/">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%2312211F' stroke-width='4.5'%3E%3Cpath d='M8 15H56' stroke-linecap='square'/%3E%3Cpath d='M16.25 15V37'/%3E%3Cpath d='M28.75 15V53' stroke='%23E0A03A'/%3E%3Cpath d='M41.25 15V45'/%3E%3Cpath d='M53.75 15V29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,39 +18,70 @@
 <style>
   :root{
     --char:#12211F; --steel:#5C6B67; --mist:#9BA8A4; --paper:#FAF8F4;
-    --rail:#E3DFD6; --amber:#E0A03A; --grow:#2E6B4F; --brick:#A8412C;
+    --rail:#E3DFD6; --amber:#E0A03A; --amberlt:#F8EAD4; --grow:#2E6B4F; --brick:#A8412C;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  body{overflow-x:hidden}
   body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--char);line-height:1.6;font-size:17px}
   h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif;line-height:1.15}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
   .mono{font-family:"IBM Plex Mono",monospace}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rail)}
+  /* header + mobile menu */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rail)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
   .logo svg{width:30px;height:30px}
-  .nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+  .nav ul{display:flex;gap:22px;list-style:none;font-size:15px;align-items:center}
   .nav ul a{text-decoration:none;color:var(--steel)}
   .nav ul a:hover{color:var(--char)}
-  @media (max-width:640px){.nav ul{display:none}}
+  .nav ul a.pill{color:var(--char);background:var(--amberlt);padding:6px 12px;border-radius:20px}
+  .menu-btn{display:none;background:none;border:1px solid var(--rail);border-radius:6px;width:42px;height:38px;cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--char);position:relative;content:""}
+  .menu-btn span::before{position:absolute;top:-6px}.menu-btn span::after{position:absolute;top:6px}
+  @media (max-width:760px){
+    .menu-btn{display:flex}
+    .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--rail);padding:6px 22px 14px}
+    .nav ul.open{display:flex}
+    .nav ul li a{display:block;padding:12px 0;border-bottom:1px solid var(--rail);font-size:17px;color:var(--char)}
+    .nav ul a.pill{background:none;padding:12px 0;border-radius:0}
+  }
 
-  .btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--char);transition:transform .1s}
+  .btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--char);transition:transform .1s, box-shadow .15s}
+  .btn:hover{box-shadow:0 3px 0 var(--char)}
   .btn:active{transform:translateY(1px)}
   .btn-dark{background:var(--char);color:var(--paper)}
-  .btn-amber{background:var(--amber);border-color:var(--amber);color:var(--char)}
+  .btn-amber{background:var(--amber);border-color:var(--char);color:var(--char)}
   .btn-line{background:transparent;color:var(--char)}
   .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-  .hero{padding:84px 0 72px}
   .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
-  .hero h1{font-size:clamp(40px,7vw,68px);margin:14px 0 20px;max-width:14ch}
-  .hero h1 span{color:var(--amber)}
-  .hero p.lead{font-size:20px;color:var(--steel);max-width:58ch}
 
-  section{padding:72px 0;border-top:1px solid var(--rail)}
+  /* hero */
+  .hero{padding:72px 0 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px}}
+  .hero h1{font-size:clamp(40px,6.5vw,66px);margin:14px 0 20px;max-width:14ch}
+  .hero h1 span{color:var(--amber)}
+  .hero p.lead{font-size:20px;color:var(--steel);max-width:52ch}
+  .trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14px;color:var(--steel)}
+  .trust b{color:var(--char);font-family:"IBM Plex Mono",monospace;font-weight:500}
+
+  /* hero visual: a "checked" report card */
+  .sheet{background:#fff;border:1px solid var(--rail);border-radius:12px;box-shadow:0 18px 40px -22px rgba(18,33,31,.35);overflow:hidden;transform:rotate(1deg)}
+  .sheet-top{background:var(--char);color:var(--paper);padding:12px 16px;display:flex;justify-content:space-between;font-size:13px;font-family:"IBM Plex Mono",monospace}
+  .sheet-top i{font-style:normal;color:var(--amber)}
+  .sheet table{width:100%;border-collapse:collapse;font-size:14px}
+  .sheet th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--steel);padding:10px 16px;border-bottom:1px solid var(--rail);background:var(--paper)}
+  .sheet td{padding:10px 16px;border-bottom:1px solid var(--rail)}
+  .sheet td.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+  .sheet td.ok{color:var(--grow);font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+  .sheet td.flag{color:var(--brick);font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+  .sheet tr.hl td{background:var(--amberlt)}
+  .sheet-foot{padding:12px 16px;font-size:13px;color:var(--steel);display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace}
+  .sheet-foot b{color:var(--grow);font-weight:500}
+
+  section{padding:76px 0;border-top:1px solid var(--rail)}
   section h2{font-size:clamp(28px,4.5vw,40px);margin:10px 0 14px}
   section p.sub{color:var(--steel);max-width:60ch;margin-bottom:36px}
   .grid{display:grid;gap:20px}
@@ -54,25 +90,37 @@
   .card{background:#fff;border:1px solid var(--rail);border-radius:10px;padding:26px}
   .card h3{font-size:21px;margin-bottom:8px}
   .card p{color:var(--steel);font-size:16px}
-  .num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:14px;margin-bottom:10px;display:block}
+  .num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:13px;margin-bottom:10px;display:block;letter-spacing:.04em}
 
-  .way{display:flex;flex-direction:column}
-  .way.dark{background:var(--char);color:var(--paper);border-color:var(--char)}
-  .way.dark p,.way.dark li{color:var(--mist)}
-  .way ul{list-style:none;margin:16px 0 24px;flex:1}
-  .way li{padding:8px 0;border-bottom:1px solid var(--rail);font-size:16px;color:var(--steel)}
-  .way.dark li{border-color:#2a3a37}
-  .way li::before{content:"— ";color:var(--amber)}
-  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--rail);color:var(--char);margin-bottom:14px;align-self:flex-start}
-  .way.dark .tag{background:var(--amber)}
+  /* common jobs */
+  .job{display:flex;flex-direction:column;transition:border-color .15s, transform .15s}
+  .job:hover{border-color:var(--char);transform:translateY(-2px)}
+  .job .price{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--char);margin-top:auto;padding-top:16px;border-top:1px dashed var(--rail)}
+  .job .price b{font-size:24px;font-weight:500}
+  .job p{margin-bottom:6px}
 
-  .tpl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rail)}
-  .tpl h3{font-size:18px}
-  .tpl p{color:var(--steel);font-size:15px}
-  .soon{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--steel);white-space:nowrap}
+  /* about */
+  .about{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}
+  @media (max-width:700px){.about{grid-template-columns:1fr}}
+  .badge{width:120px;height:120px;border-radius:50%;background:var(--char);display:flex;align-items:center;justify-content:center}
+  .badge svg{width:64px;height:64px}
+  .about p{color:var(--steel);max-width:62ch;margin-bottom:14px}
+  .about p strong{color:var(--char)}
 
+  /* proof */
   .stat{font-family:"IBM Plex Mono",monospace;font-size:clamp(30px,5vw,44px);color:var(--char)}
-  .stat.up{color:var(--grow)}
+  .stars{color:var(--amber);letter-spacing:2px;font-size:18px}
+  .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);margin-top:12px}
+
+  /* templates */
+  .free{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:24px;border:2px solid var(--amber);background:linear-gradient(90deg,var(--amberlt),#fff 60%)}
+  .tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px}
+  .tpl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--rail);text-decoration:none}
+  .tpl h3{font-size:17px}
+  .tpl p{color:var(--steel);font-size:14px}
+  .tpl .pr{font-family:"IBM Plex Mono",monospace;font-size:15px;white-space:nowrap;text-align:right}
+  .tpl .pr small{display:block;color:var(--steel);font-size:12px}
+  .tpl:hover h3{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
 
   .steps{counter-reset:s;list-style:none;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
   .steps li{counter-increment:s;padding-top:16px;border-top:3px solid var(--char)}
@@ -84,6 +132,10 @@
   .contact{background:var(--char);color:var(--paper);border-top:none}
   .contact p.sub{color:var(--mist)}
   .contact .btn-line{color:var(--paper);border-color:var(--paper)}
+  .contact .btn:hover{box-shadow:0 3px 0 var(--amber)}
+  .contact ul{list-style:none;color:var(--mist);margin-top:8px;font-size:16px}
+  .contact li{padding:4px 0}
+  .contact li::before{content:"— ";color:var(--amber)}
 
   footer{background:var(--char);color:var(--mist);font-size:14px;padding:28px 0 40px;border-top:1px solid #2a3a37}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
@@ -97,20 +149,17 @@
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Line Check home">
       <svg viewBox="0 0 64 64" fill="none" stroke="#12211F" stroke-width="4.5" aria-hidden="true">
-        <path d="M8 15 H56" stroke-linecap="square"/>
-        <path d="M16.25 15 V37"/>
-        <path d="M28.75 15 V53" stroke="#E0A03A"/>
-        <path d="M41.25 15 V45"/>
-        <path d="M53.75 15 V29"/>
+        <path d="M8 15 H56" stroke-linecap="square"/><path d="M16.25 15 V37"/><path d="M28.75 15 V53" stroke="#E0A03A"/><path d="M41.25 15 V45"/><path d="M53.75 15 V29"/>
       </svg>
       Line Check
     </a>
-    <ul>
-      <li><a href="#what">What we do</a></li>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul id="menu">
+      <li><a href="#jobs">Done for you</a></li>
       <li><a href="#templates">Templates</a></li>
-      <li><a href="etsy-fee-calculator.html">Free calculator</a></li>
-      <li><a href="#done-for-you">Done for you</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a class="pill" href="etsy-fee-calculator.html">Free calculator</a></li>
     </ul>
   </div>
 </header>
@@ -118,91 +167,79 @@
 <main id="top">
 
   <div class="wrap hero">
-    <span class="kicker">Data cleanup &amp; reporting</span>
-    <h1>We check your lines<span>.</span></h1>
-    <p class="lead">Messy spreadsheets, POS exports, invoices, sales reports — we clean them up, get you organized, and show you what's up, what's down, and anything you didn't know was missing.</p>
-    <div class="btns">
-      <a class="btn btn-amber" href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">Shop templates</a>
-      <a class="btn btn-line" href="#done-for-you">Have us do it</a>
+    <div>
+      <span class="kicker">Spreadsheet cleanup &amp; reporting</span>
+      <h1>We check your lines<span>.</span></h1>
+      <p class="lead">Messy spreadsheets, exports and sales data, cleaned up, organized and checked line by line. You get back a file you can trust and a report you can actually read.</p>
+      <div class="btns">
+        <a class="btn btn-amber" href="#jobs">Get your data cleaned up</a>
+        <a class="btn btn-line" href="etsy-fee-calculator.html">Free Etsy fee calculator</a>
+      </div>
+      <div class="trust">
+        <span><b>83,407</b> records delivered</span>
+        <span><b>5.0</b> ★ client rating</span>
+        <span><b>From $15</b> per job</span>
+      </div>
+    </div>
+
+    <div class="sheet" aria-hidden="true">
+      <div class="sheet-top"><span>example_sales_export.csv</span><i>● checked</i></div>
+      <table>
+        <tr><th>Item</th><th style="text-align:right">Revenue</th><th>Check</th></tr>
+        <tr><td>Soy candle 8 oz</td><td class="n">$1,284.00</td><td class="ok">✓ ok</td></tr>
+        <tr class="hl"><td>Wax melts 6-pack</td><td class="n">$612.00</td><td class="flag">! duplicate</td></tr>
+        <tr><td>Gift set</td><td class="n">$948.50</td><td class="ok">✓ ok</td></tr>
+        <tr><td>Wick refills</td><td class="n">$96.00</td><td class="flag">! price changed</td></tr>
+        <tr><td>Candle 16 oz</td><td class="n">$1,152.00</td><td class="ok">✓ ok</td></tr>
+      </table>
+      <div class="sheet-foot"><span>412 rows read back</span><b>▲ 12.4% vs last month</b></div>
     </div>
   </div>
 
-  <section id="what">
+  <section id="jobs">
     <div class="wrap">
-      <span class="kicker">What we do</span>
-      <h2>Your numbers, finally in one clean place.</h2>
-      <p class="sub">Most businesses already have the data. It's just scattered across exports and tabs nobody trusts. That's the part we fix.</p>
+      <span class="kicker">Done for you</span>
+      <h2>Common jobs, with real prices.</h2>
+      <p class="sub">Fixed prices through Upwork, so payment is protected on both sides. Don't see your job? Message me. Most data work fits one of these.</p>
       <div class="grid g3">
-        <div class="card">
-          <span class="num">01 / CLEAN</span>
-          <h3>Clean it up</h3>
-          <p>Duplicates, broken formats, mismatched columns, exports that don't line up. We get it into one consistent shape.</p>
-        </div>
-        <div class="card">
-          <span class="num">02 / ORGANIZE</span>
-          <h3>Get it organized</h3>
-          <p>Trackers and reports built so you can update them yourself, not rebuild them every month.</p>
-        </div>
-        <div class="card">
-          <span class="num">03 / CHECK</span>
-          <h3>Find what's missing</h3>
-          <p>What moved up, what dropped, where money is leaking, and what's quietly costing you more than it used to.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="ways">
-    <div class="wrap">
-      <span class="kicker">Two ways to work with us</span>
-      <h2>Do it yourself, or hand it off.</h2>
-      <p class="sub">Grab a ready-made template and run it yourself, or send us the mess and get it back organized.</p>
-      <div class="grid g2">
-        <div class="card way">
-          <span class="tag">DIY · one-time purchase</span>
-          <h3>Spreadsheet templates</h3>
-          <p>Plug-and-play Google Sheets and Excel tools. Instant download, no setup call.</p>
-          <ul>
-            <li>Built and checked line by line</li>
-            <li>Formulas already wired up</li>
-            <li>Works in Google Sheets and Excel</li>
-          </ul>
-          <a class="btn btn-dark" href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">Browse on Etsy</a>
-        </div>
-        <div class="card way dark" id="done-for-you">
-          <span class="tag">Done for you · project or monthly</span>
-          <h3>Data cleanup &amp; reports</h3>
-          <p>Send your files. Get back clean data and a report you can actually read.</p>
-          <ul>
-            <li>One-time cleanups and migrations</li>
-            <li>Monthly reports on a retainer</li>
-            <li>Excel, Google Sheets, CSV, POS and accounting exports</li>
-          </ul>
-          <a class="btn btn-amber" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener">Hire on Upwork</a>
+        <a class="card job" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener" style="text-decoration:none">
+          <span class="num">DATA ENTRY &amp; CLEANUP</span>
+          <h3>Messy file → clean sheet</h3>
+          <p>PDFs, scans, exports or copy-paste messes turned into one clean Excel or Google Sheet, checked row by row.</p>
+          <div class="price">from <b>$15</b></div>
+        </a>
+        <a class="card job" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener" style="text-decoration:none">
+          <span class="num">DASHBOARDS</span>
+          <h3>Sales &amp; profit dashboard</h3>
+          <p>Shopify, Etsy, WooCommerce or POS exports turned into a dashboard that shows what's up, what's down, and what you actually made.</p>
+          <div class="price">from <b>$45</b></div>
+        </a>
+        <a class="card job" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener" style="text-decoration:none">
+          <span class="num">BOOKKEEPING CLEANUP</span>
+          <h3>Year-end books, sorted</h3>
+          <p>Income and expenses cleaned up and sorted to Schedule C lines in Excel or Google Sheets, ready for your tax preparer.</p>
+          <div class="price">from <b>$49</b></div>
+        </a>
+        <a class="card job" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener" style="text-decoration:none">
+          <span class="num">MONTHLY REPORTS</span>
+          <h3>POS &amp; menu sales report</h3>
+          <p>Top sellers, biggest movers and what changed since last month, from your point-of-sale export.</p>
+          <div class="price">from <b>$49</b></div>
+        </a>
+        <a class="card job" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener" style="text-decoration:none">
+          <span class="num">AUTOMATION</span>
+          <h3>Reports that send themselves</h3>
+          <p>Drop your export in a folder and a summary lands in your inbox every week or month. Built with n8n and Google Sheets.</p>
+          <div class="price">from <b>$75</b></div>
+        </a>
+        <div class="card job" style="background:var(--char);color:var(--paper);border-color:var(--char)">
+          <span class="num">MONTHLY</span>
+          <h3 style="color:var(--paper)">Keep it running</h3>
+          <p style="color:var(--mist)">Any of these can repeat every month for a flat rate. Send the new file, get the updated report back.</p>
+          <div class="price" style="color:var(--paper);border-color:#2a3a37">ask for a <b>monthly</b> quote</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="templates">
-    <div class="wrap">
-      <span class="kicker">Templates</span>
-      <h2>Tools for people who sell things.</h2>
-      <p class="sub">For Etsy sellers, resellers and the self-employed. Every one works in Google Sheets and Excel.</p>
-      <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:22px;border-color:var(--amber)">
-        <div><span class="num">FREE · NO SIGNUP</span><h3>Etsy Fee &amp; Pricing Calculator</h3><p>Every fee Etsy takes on a sale, what you keep, and what to charge for the margin you want.</p></div>
-        <a class="btn btn-amber" href="etsy-fee-calculator.html">Use the free calculator</a>
-      </div>
-      <div>
-        <div class="tpl"><div><h3>Etsy Profit &amp; Ad Break-Even Calculator</h3><p>Real profit per sale after fees, shipping and ads, plus the most you can spend on ads before you lose money.</p></div></div>
-        <div class="tpl"><div><h3>COGS &amp; Product Pricing Calculator</h3><p>What every item actually costs you to make, and what to charge for it.</p></div></div>
-        <div class="tpl"><div><h3>Etsy Sales Dashboard</h3><p>Paste in Etsy's order export and see sales, fees and profit by month.</p></div></div>
-        <div class="tpl"><div><h3>Reseller Inventory &amp; Profit Tracker</h3><p>eBay, Poshmark, Mercari, Depop and Whatnot fees built in, plus where to list it for the most profit.</p></div></div>
-        <div class="tpl"><div><h3>Schedule C Bookkeeping &amp; Mileage Log</h3><p>Income and expenses sorted to Schedule C lines, with a mileage log and tax set-aside.</p></div></div>
-        <div class="tpl"><div><h3>Quarterly Tax Tracker</h3><p>For W-2 plus side income: how much tax your side hustle adds and what to pay each quarter.</p></div></div>
-        <div class="tpl"><div><h3>Bundles</h3><p>The Etsy seller pair, or all four core tools together for less.</p></div></div>
-      </div>
-      <div class="btns"><a class="btn btn-dark" href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">See all templates</a></div>
+      <div class="btns"><a class="btn btn-dark" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener">Hire me on Upwork</a></div>
     </div>
   </section>
 
@@ -210,22 +247,69 @@
     <div class="wrap">
       <span class="kicker">Recent work</span>
       <h2>Checked, not guessed.</h2>
-      <p class="sub">Every row gets counted and read back before anything is delivered.</p>
+      <p class="sub">Every file gets counted and read back before it's delivered. That's the "line check."</p>
       <div class="grid g3">
         <div class="card">
           <div class="stat">83,407</div>
-          <p>records sorted and labeled for a client, with 100% coverage and every row checked before delivery.</p>
+          <h3 style="margin-top:6px">Records sorted for a creator-outreach client</h3>
+          <p>Every record labeled by language and account type, with 100% coverage. Reading the delivery files back caught one that had been cut short before the client ever saw it.</p>
+          <div class="meta"><span class="stars">★★★★★</span> 5.0 on Upwork</div>
         </div>
         <div class="card">
-          <div class="stat up">100%</div>
-          <p>of rows read back after delivery files were written, which caught an incomplete file before the client ever saw it.</p>
+          <div class="stat">On time</div>
+          <h3 style="margin-top:6px">Event name tags from a guest list</h3>
+          <p>A raw attendee list turned into print-ready name tags with a mail merge, finished in time for the event.</p>
+          <div class="meta">Upwork · fixed price</div>
         </div>
         <div class="card">
-          <h3>Sample report</h3>
-          <p>A month-over-month sales report: top sellers, biggest movers, price vs. mix, delivery split out.</p>
-          <div class="btns" style="margin-top:16px"><a class="btn btn-line" href="sample-pmix-report.html">View sample</a></div>
+          <span class="num">SEE IT FOR YOURSELF</span>
+          <h3>Samples &amp; free tools</h3>
+          <p>A sample month-over-month sales report, and a free Etsy fee calculator built the same way as the paid templates.</p>
+          <div class="btns" style="margin-top:16px">
+            <a class="btn btn-line" href="sample-pmix-report.html">Sample report</a>
+            <a class="btn btn-line" href="etsy-fee-calculator.html">Free calculator</a>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#FAF8F4" stroke-width="4.5"><path d="M8 15 H56" stroke-linecap="square"/><path d="M16.25 15 V37"/><path d="M28.75 15 V53" stroke="#E0A03A"/><path d="M41.25 15 V45"/><path d="M53.75 15 V29"/></svg>
+      </div>
+      <div>
+        <span class="kicker">Who checks your lines</span>
+        <h2>Hi, I'm Blake.</h2>
+        <p>By day I'm a <strong>union ironworker in central Illinois, building wind turbines.</strong> On a job site, nothing goes up until it's been checked, and I run my spreadsheet work the same way.</p>
+        <p>Line Check is me. I use modern tools, AI included, to build faster, and I <strong>check every result by hand before it goes out.</strong> When you hire Line Check, you're working with me directly, start to finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates">
+    <div class="wrap">
+      <span class="kicker">Templates · do it yourself</span>
+      <h2>Tools for people who sell things.</h2>
+      <p class="sub">For Etsy sellers, resellers and the self-employed. Instant download, and every one works in Google Sheets and Excel.</p>
+
+      <div class="card free">
+        <div><span class="num">FREE · NO SIGNUP</span><h3>Etsy Fee &amp; Pricing Calculator</h3><p>Every fee Etsy takes on a sale, what you keep, and what to charge for the margin you want.</p></div>
+        <a class="btn btn-amber" href="etsy-fee-calculator.html">Use the free calculator</a>
+      </div>
+
+      <div class="tpls">
+        <a class="tpl" href="https://www.etsy.com/listing/4628428392" target="_blank" rel="noopener"><div><h3>Etsy Profit &amp; Ad Break-Even Calculator</h3><p>Real profit per sale after fees, shipping and ads.</p></div><div class="pr">$9.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4628447716" target="_blank" rel="noopener"><div><h3>COGS &amp; Product Pricing Calculator</h3><p>What each item costs to make, and what to charge.</p></div><div class="pr">$9.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4633614938" target="_blank" rel="noopener"><div><h3>Etsy Sales Dashboard</h3><p>Paste Etsy's order export, see sales, fees and profit.</p></div><div class="pr">$12.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4631303089" target="_blank" rel="noopener"><div><h3>Reseller Inventory &amp; Profit Tracker</h3><p>eBay, Poshmark, Mercari, Depop and Whatnot fees built in.</p></div><div class="pr">$12.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4631303699" target="_blank" rel="noopener"><div><h3>Schedule C Bookkeeping &amp; Mileage Log</h3><p>Income and expenses sorted to Schedule C lines.</p></div><div class="pr">$12.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4632864067" target="_blank" rel="noopener"><div><h3>Quarterly Tax Tracker</h3><p>What your side income adds in tax, and what to pay each quarter.</p></div><div class="pr">$15.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4628442261" target="_blank" rel="noopener"><div><h3>Etsy Seller Bundle</h3><p>Profit calculator plus COGS calculator.</p></div><div class="pr">$14.99<small>View on Etsy →</small></div></a>
+        <a class="tpl" href="https://www.etsy.com/listing/4632649098" target="_blank" rel="noopener"><div><h3>Complete Seller Bundle</h3><p>Profit, COGS, reseller and bookkeeping, all four.</p></div><div class="pr">$24.99<small>View on Etsy →</small></div></a>
+      </div>
+      <div class="btns"><a class="btn btn-dark" href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">See the shop on Etsy</a></div>
     </div>
   </section>
 
@@ -234,9 +318,9 @@
       <span class="kicker">How done-for-you works</span>
       <h2>Three steps. No software to learn.</h2>
       <ol class="steps" style="margin-top:30px">
-        <li><h3>Send your files</h3><p>Exports, spreadsheets, whatever you've got, messy is fine.</p></li>
-        <li><h3>We check every line</h3><p>Clean, organize, and flag anything off or missing.</p></li>
-        <li><h3>Get it back usable</h3><p>A clean file and a plain-language report. Monthly if you want it.</p></li>
+        <li><h3>Send your files</h3><p>Exports, spreadsheets, PDFs, whatever you've got. Messy is fine.</p></li>
+        <li><h3>I check every line</h3><p>Clean it, organize it, and flag anything that's off or missing.</p></li>
+        <li><h3>Get it back usable</h3><p>A clean file and a plain-language summary. Monthly if you want it.</p></li>
       </ol>
     </div>
   </section>
@@ -245,7 +329,12 @@
     <div class="wrap">
       <span class="kicker" style="color:var(--mist)">Contact</span>
       <h2>Got a mess? Send it over.</h2>
-      <p class="sub">Tell us what you're working with and what you want to know. We'll tell you straight whether we can help.</p>
+      <p class="sub" style="margin-bottom:10px">Tell me what you're working with and what you want to know. I'll tell you straight whether I can help, and what it'll cost. Replies usually within a day.</p>
+      <ul>
+        <li>What the file is (export, PDF, spreadsheet) and roughly how many rows</li>
+        <li>What you want out of it: a clean file, a dashboard, a monthly report</li>
+        <li>When you need it</li>
+      </ul>
       <div class="btns">
         <a class="btn btn-amber" href="mailto:blake@linecheckco.com">blake@linecheckco.com</a>
         <a class="btn btn-line" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener">Upwork profile</a>
@@ -261,11 +350,16 @@
     <div>
       <a href="https://www.etsy.com/shop/Linecheckco" target="_blank" rel="noopener">Etsy shop</a>
       <a href="etsy-fee-calculator.html">Free Etsy fee calculator</a>
+      <a href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener">Upwork</a>
       <a href="terms.html">Terms</a>
-      <a href="https://billing.stripe.com/p/login/bJe8wR3JJ3wOe217DLbAs00" target="_blank" rel="noopener">Manage billing</a>
     </div>
   </div>
 </footer>
 
+<script>
+  const b=document.querySelector('.menu-btn'), m=document.getElementById('menu');
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+</script>
 </body>
 </html>
