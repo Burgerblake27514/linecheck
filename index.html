@@ -141,6 +141,30 @@
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   footer a{color:var(--mist);text-decoration:none;margin-right:18px}
   footer a:hover{color:var(--paper)}
+  /* real work gallery */
+  .work{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  @media (max-width:900px){.work{grid-template-columns:1fr}}
+  .vid{background:var(--char);border-radius:12px;padding:14px;color:var(--mist)}
+  .vid video{width:100%;display:block;border-radius:8px;background:#000}
+  .vid p{font-size:14px;margin-top:10px}
+  .vid p b{color:var(--paper);font-weight:600}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shot{margin:0;background:#fff;border:1px solid var(--rail);border-radius:10px;overflow:hidden}
+  .work>*,.shots>*{min-width:0}
+  .shot img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+  .shot figcaption{font-size:13px;color:var(--steel);padding:8px 12px;border-top:1px solid var(--rail)}
+  .shot.wide{grid-column:span 2}
+
+  /* free line check */
+  .freecheck{background:var(--amberlt);border-top:none}
+  .fc{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  @media (max-width:820px){.fc{grid-template-columns:1fr}}
+  .fc ol{list-style:none;counter-reset:f;margin-top:6px}
+  .fc li{counter-increment:f;padding:12px 0 12px 44px;position:relative;border-bottom:1px solid #ecd9b8}
+  .fc li::before{content:counter(f);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--char);color:var(--paper);font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+  .fc .fine{font-size:14px;color:var(--steel);margin-top:14px}
+  .hero .alt{display:inline-block;margin-top:14px;font-size:15px;color:var(--steel)}
+  .hero .alt a{color:var(--char);text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -156,7 +180,9 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul id="menu">
       <li><a href="#jobs">Done for you</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#templates">Templates</a></li>
+      <li><a href="#free-check">Free check</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="pill" href="etsy-fee-calculator.html">Free calculator</a></li>
@@ -175,6 +201,7 @@
         <a class="btn btn-amber" href="#jobs">Get your data cleaned up</a>
         <a class="btn btn-line" href="etsy-fee-calculator.html">Free Etsy fee calculator</a>
       </div>
+      <span class="alt">Not sure yet? <a href="#free-check">Get a free line check</a> on one file.</span>
       <div class="trust">
         <span><b>83,407</b> records delivered</span>
         <span><b>5.0</b> ★ client rating</span>
@@ -240,6 +267,46 @@
         </div>
       </div>
       <div class="btns"><a class="btn btn-dark" href="https://www.upwork.com/freelancers/~0144e99e71ebaf88b9" target="_blank" rel="noopener">Hire me on Upwork</a></div>
+    </div>
+  </section>
+
+  <section id="free-check" class="freecheck">
+    <div class="wrap fc">
+      <div>
+        <span class="kicker">Free · no strings</span>
+        <h2>Get a free line check.</h2>
+        <p class="sub" style="margin-bottom:0">Send one messy file, and I'll send back the 3–5 biggest things that are off: duplicates, broken formulas, missing data, numbers that don't add up. You keep the list whether you hire me or not.</p>
+        <div class="btns"><a class="btn btn-dark" href="mailto:blake@linecheckco.com?subject=Free%20line%20check&amp;body=What%20the%20file%20is%3A%0AWhat%20I%20want%20to%20know%20from%20it%3A%0A">Email me your file</a></div>
+      </div>
+      <div>
+        <ol>
+          <li>Email one file with "Free line check" in the subject</li>
+          <li>Tell me in a sentence what you want to know from it</li>
+          <li>Get back a short list of what's off, usually within a few days</li>
+        </ol>
+        <p class="fine">One free check per business. Please remove anything private first, like Social Security numbers, card or bank numbers, or passwords.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <span class="kicker">Real work, not mock-ups</span>
+      <h2>Here's what you actually get.</h2>
+      <p class="sub">Screenshots from finished builds, shown with sample data. The video shows an automated monthly report: a sales file goes into a folder and a branded report shows up by email.</p>
+      <div class="work">
+        <div class="vid">
+          <video src="img/n8n-automation.mp4" poster="img/n8n-poster.webp" controls muted playsinline preload="none"></video>
+          <p><b>Automated monthly report.</b> Drop the export in a Drive folder, and n8n reads it, builds the summary and emails it. 40 seconds, sample data.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot wide"><a href="img/work-monthly-report.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="img/work-monthly-report.webp" alt="Branded monthly sales report email showing net sales, units sold and top items" loading="lazy" width="1400" height="1050"></a><figcaption>The report your inbox gets each month</figcaption></figure>
+          <figure class="shot"><a href="img/work-checks.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="img/work-checks.webp" alt="Checks tab confirming every required column was found in an Etsy order export" loading="lazy" width="1400" height="1050"></a><figcaption>Built-in checks on every import</figcaption></figure>
+          <figure class="shot"><a href="img/work-tax-dashboard.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="img/work-tax-dashboard.webp" alt="Tax dashboard breaking down self-employment and income tax line by line" loading="lazy" width="1400" height="1050"></a><figcaption>Dashboards that show the math</figcaption></figure>
+          <figure class="shot"><a href="img/work-inventory.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="img/work-inventory.webp" alt="Reseller inventory tracker with cost, platform, status and profit per item" loading="lazy" width="1400" height="1050"></a><figcaption>Trackers you update yourself</figcaption></figure>
+          <figure class="shot"><a href="img/work-listings.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="img/work-listings.webp" alt="Etsy listings tab showing profit, break-even ROAS and a keep, cut or scale verdict per ad" loading="lazy" width="1400" height="1050"></a><figcaption>A clear verdict on every row</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
